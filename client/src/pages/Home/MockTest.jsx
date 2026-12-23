@@ -325,10 +325,25 @@ const MockTest = () => {
 
         {/* ================= Main ================= */}
         <div className="flex-1 overflow-y-auto scroll-smooth">
+          {/* Mobile/tablet history trigger — same data + Drawer as the desktop sidebar's "Full history" button */}
+          <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#0E1116]/[0.06] bg-white sticky top-0 z-10">
+            <p className="font-display text-sm font-semibold text-[#0E1116] flex items-center gap-2">
+              <LuGraduationCap size={16} className="text-[#34D399]" />
+              Mock Test
+            </p>
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0E1116] border border-[#0E1116]/15 hover:border-[#34D399]/40 px-3 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+            >
+              <LuHistory size={13} /> History
+            </button>
+          </div>
+
           {/* ---- Setup ---- */}
           {view === "setup" && (
-            <div className="max-w-xl mx-auto px-6 py-10">
-              <h2 className="font-display text-xl font-semibold text-[#0E1116] mb-1">
+            <div className="max-w-xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+              <h2 className="font-display text-lg sm:text-xl font-semibold text-[#0E1116] mb-1">
                 Start a new mock test
               </h2>
               <p className="text-sm text-[#5B6472] mb-6">
@@ -339,7 +354,7 @@ const MockTest = () => {
 
               <form
                 onSubmit={handleGenerate}
-                className="bg-white border border-[#0E1116]/[0.06] rounded-2xl p-6 flex flex-col gap-4"
+                className="bg-white border border-[#0E1116]/[0.06] rounded-2xl p-4 sm:p-6 flex flex-col gap-4"
               >
                 <Input
                   label="Company"
@@ -395,8 +410,8 @@ const MockTest = () => {
 
           {/* ---- Active test ---- */}
           {view === "test" && exam && (
-            <div className="max-w-2xl mx-auto px-6 py-8">
-              <div className="flex items-center justify-between mb-4">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+              <div className="flex items-center justify-between mb-4 gap-2">
                 <p className="text-sm text-[#5B6472]">
                   Question {currentIndex + 1} of {exam.totalQuestions}
                 </p>
@@ -421,11 +436,11 @@ const MockTest = () => {
                 ></div>
               </div>
 
-              <div className="bg-white border border-[#0E1116]/[0.06] rounded-2xl shadow-lg shadow-[#0E1116]/[0.04] p-6">
+              <div className="bg-white border border-[#0E1116]/[0.06] rounded-2xl shadow-lg shadow-[#0E1116]/[0.04] p-4 sm:p-6">
                 <p className="text-xs font-bold text-[#34D399] uppercase tracking-wide mb-2">
                   {currentQuestion?.topicTag}
                 </p>
-                <h3 className="font-display text-lg font-semibold text-[#0E1116] mb-1">
+                <h3 className="font-display text-base sm:text-lg font-semibold text-[#0E1116] mb-1">
                   {currentQuestion?.questionText}
                 </h3>
                 <p className="text-xs text-[#5B6472] mb-5">
@@ -471,18 +486,18 @@ const MockTest = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between mt-5">
+              <div className="flex items-center justify-between mt-5 gap-2 flex-wrap sm:flex-nowrap">
                 <button
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                   disabled={currentIndex === 0}
-                  className="flex items-center gap-1.5 text-sm font-semibold text-[#5B6472] hover:text-[#0E1116] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-[#5B6472] hover:text-[#0E1116] disabled:opacity-40 disabled:cursor-not-allowed order-1"
                 >
                   <LuChevronLeft size={16} /> Previous
                 </button>
 
                 <button
                   onClick={() => toggleMarkForReview(currentIndex)}
-                  className={`text-xs font-semibold px-4 py-2 rounded-full border transition-colors ${
+                  className={`text-xs font-semibold px-4 py-2 rounded-full border transition-colors order-3 sm:order-2 w-full sm:w-auto text-center ${
                     markedForReview[currentIndex]
                       ? "text-[#FF6B4A] border-[#FF6B4A]/30 bg-[#FF6B4A]/10"
                       : "text-[#5B6472] border-[#0E1116]/15"
@@ -496,7 +511,7 @@ const MockTest = () => {
                 {currentIndex + 1 < exam.totalQuestions ? (
                   <button
                     onClick={() => setCurrentIndex((i) => i + 1)}
-                    className="flex items-center gap-1.5 text-sm font-semibold text-white bg-[#0E1116] hover:bg-[#1c2230] px-5 py-2.5 rounded-full transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-semibold text-white bg-[#0E1116] hover:bg-[#1c2230] px-5 py-2.5 rounded-full transition-colors order-2 sm:order-3"
                   >
                     Next <LuChevronRight size={16} />
                   </button>
@@ -504,7 +519,7 @@ const MockTest = () => {
                   <button
                     onClick={handleSubmit}
                     disabled={submitting}
-                    className="flex items-center gap-1.5 text-sm font-semibold text-white bg-[#34D399] hover:bg-[#28b981] disabled:opacity-60 px-5 py-2.5 rounded-full transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-semibold text-white bg-[#34D399] hover:bg-[#28b981] disabled:opacity-60 px-5 py-2.5 rounded-full transition-colors order-2 sm:order-3"
                   >
                     {submitting ? "Submitting..." : "Submit test"}
                   </button>
@@ -515,13 +530,13 @@ const MockTest = () => {
 
           {/* ---- Results ---- */}
           {view === "results" && results && (
-            <div className="max-w-3xl mx-auto px-6 py-8">
-              <div className="bg-white border border-[#0E1116]/[0.06] rounded-2xl shadow-lg shadow-[#0E1116]/[0.04] p-6 mb-6 flex items-center justify-between flex-wrap gap-4">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+              <div className="bg-white border border-[#0E1116]/[0.06] rounded-2xl shadow-lg shadow-[#0E1116]/[0.04] p-4 sm:p-6 mb-6 flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <p className="text-sm text-[#5B6472] capitalize mb-1">
                     {results.company} · {results.role} · {results.level}
                   </p>
-                  <p className="font-display text-3xl font-bold text-[#0E1116]">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#0E1116]">
                     {results.correctCount} / {results.totalQuestions}{" "}
                     <span className="text-base font-medium text-[#5B6472]">
                       correct
@@ -529,7 +544,7 @@ const MockTest = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-4 sm:gap-6">
                   <div className="text-center">
                     <p className="font-display text-xl font-bold text-[#0d8a5f]">
                       {results.correctCount}
@@ -556,7 +571,7 @@ const MockTest = () => {
                   <div
                     key={q.questionIndex}
                     id={`q-${q.questionIndex}`}
-                    className="bg-white border border-[#0E1116]/[0.06] rounded-2xl p-6 scroll-mt-6"
+                    className="bg-white border border-[#0E1116]/[0.06] rounded-2xl p-4 sm:p-6 scroll-mt-6"
                   >
                     <div
                       className={`flex items-center gap-2 text-sm font-semibold mb-3 ${

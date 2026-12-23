@@ -21,7 +21,7 @@ function Drawer({
       <div
         className={`fixed top-[64px] right-0 z-[60]
         h-[calc(100vh-64px)]
-        w-full md:w-[35vw]
+        w-full sm:w-[60vw] md:w-[35vw]
         bg-white
         shadow-2xl
         border-l border-[#0E1116]/[0.08]

@@ -3,7 +3,7 @@ import { LuTriangleAlert } from "react-icons/lu";
 
 const DeleteAlAlertContent = ({ content, onDelete, onCancel }) => {
   return (
-    <div className="p-5 font-body">
+    <div className="p-4 sm:p-5 font-body">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
         .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LuSparkles, LuSend, LuTrash2, LuClock } from "react-icons/lu";
 import DashboardLayout from "../../components/layouts/DashboardLayout";
+import Drawer from "../../components/Drawer";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import AIResponsePreview from "../InterviewPrep/components/AIResponsePreview";
@@ -14,6 +15,7 @@ const AskAI = () => {
 
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const fetchHistory = async () => {
     try {
@@ -63,6 +65,7 @@ const AskAI = () => {
   const openHistoryEntry = (entry) => {
     setAnswer({ title: entry.title, explanation: entry.explanation });
     setError("");
+    setHistoryOpen(false);
   };
 
   const handleDeleteHistory = async (e, id) => {
@@ -125,9 +128,23 @@ const AskAI = () => {
 
         {/* Main panel */}
         <div className="flex-1 flex flex-col min-w-0">
+          {/* Mobile/tablet history trigger — same data as the desktop rail above */}
+          <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#0E1116]/[0.06]">
+            <p className="font-display text-sm font-semibold text-[#0E1116]">
+              Ask AI
+            </p>
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0E1116] border border-[#0E1116]/15 hover:border-[#34D399]/40 px-3 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+            >
+              <LuClock size={13} /> Recent
+            </button>
+          </div>
+
           <div className="flex-1 overflow-y-auto">
             {!answer && !loading ? (
-              <div className="h-full flex flex-col items-center justify-center gap-2 px-8 text-center">
+              <div className="h-full flex flex-col items-center justify-center gap-2 px-4 sm:px-8 text-center">
                 <span className="w-11 h-11 rounded-lg bg-[#34D399]/10 flex items-center justify-center mb-2">
                   <LuSparkles size={20} className="text-[#34D399]" />
                 </span>
@@ -143,7 +160,7 @@ const AskAI = () => {
                 )}
               </div>
             ) : (
-              <div className="p-6 max-w-3xl mx-auto">
+              <div className="p-4 sm:p-6 max-w-3xl mx-auto">
                 {error && (
                   <p className="text-[#FF6B4A] text-sm mb-4">{error}</p>
                 )}
@@ -162,25 +179,59 @@ const AskAI = () => {
           {/* Input bar */}
           <form
             onSubmit={handleAsk}
-            className="border-t border-[#0E1116]/[0.06] px-6 py-4 flex gap-2"
+            className="border-t border-[#0E1116]/[0.06] px-3 sm:px-6 py-3 sm:py-4 flex gap-2"
           >
             <input
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask an interview or concept question…"
-              className="flex-1 border border-[#0E1116]/15 rounded-full px-4 py-2.5 text-sm outline-none transition-colors focus:border-[#34D399] focus:ring-2 focus:ring-[#34D399]/20 text-[#0E1116] placeholder:text-[#0E1116]/35"
+              className="flex-1 min-w-0 border border-[#0E1116]/15 rounded-full px-4 py-2.5 text-sm outline-none transition-colors focus:border-[#34D399] focus:ring-2 focus:ring-[#34D399]/20 text-[#0E1116] placeholder:text-[#0E1116]/35"
             />
             <button
               type="submit"
               disabled={loading}
-              className="whitespace-nowrap flex items-center gap-2 bg-[#0E1116] hover:bg-[#1c2230] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2"
+              className="whitespace-nowrap shrink-0 flex items-center gap-2 bg-[#0E1116] hover:bg-[#1c2230] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold px-4 sm:px-6 py-2.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2"
             >
               {loading ? "Thinking..." : (<>Ask <LuSend size={14} /></>)}
             </button>
           </form>
         </div>
       </div>
+
+      {/* Recent questions drawer — mobile/tablet only, mirrors the desktop rail */}
+      <Drawer
+        isOpen={historyOpen}
+        onClose={() => setHistoryOpen(false)}
+        title="Recent Questions"
+      >
+        {historyLoading ? (
+          <SkeletonLoader />
+        ) : history.length === 0 ? (
+          <p className="text-sm text-[#5B6472]">
+            Questions you ask will show up here.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {history.map((entry) => (
+              <div key={entry._id} className="group flex items-start gap-1">
+                <button
+                  onClick={() => openHistoryEntry(entry)}
+                  className="flex-1 text-left text-sm text-[#0E1116]/80 hover:text-[#34D399] transition-colors line-clamp-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded"
+                >
+                  {entry.question}
+                </button>
+                <button
+                  onClick={(e) => handleDeleteHistory(e, entry._id)}
+                  className="shrink-0 text-[#0E1116]/25 hover:text-[#FF6B4A] transition-all"
+                >
+                  <LuTrash2 size={13} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </Drawer>
     </DashboardLayout>
   );
 };

@@ -253,8 +253,8 @@ const InterviewPrep = () => {
             }
           />
 
-          <div className="px-[15px] pt-4 pb-4 font-body">
-            <h2 className="font-display text-lg font-semibold text-[#0E1116]">
+          <div className="px-4 sm:px-[15px] pt-4 pb-4 font-body">
+            <h2 className="font-display text-base sm:text-lg font-semibold text-[#0E1116]">
               Interview Q &amp; A
             </h2>
 
@@ -363,7 +363,7 @@ const InterviewPrep = () => {
       </div>
 
       {/* Drawer — mobile only, since desktop uses the side-by-side panel above */}
-      <div className="md:hidden px-[15px]">
+      <div className="md:hidden px-4 sm:px-[15px]">
         <Drawer
           isOpen={openLearnMore}
           onClose={() =>

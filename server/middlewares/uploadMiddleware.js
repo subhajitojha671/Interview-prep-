@@ -1,18 +1,9 @@
 const multer = require("multer");
-const path = require("path");
 
-// Configure storage
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-
-    cb(null, `${Date.now()}${ext}`);
-  },
-});
+// Store the file in memory as a Buffer instead of writing to disk.
+// Vercel's serverless filesystem is read-only, so disk storage
+// crashes there. The buffer is streamed straight to Cloudinary instead.
+const storage = multer.memoryStorage();
 
 // File filter
 const fileFilter = (req, file, cb) => {
@@ -32,6 +23,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
   storage,
   fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB max
 });
 
 module.exports = upload;

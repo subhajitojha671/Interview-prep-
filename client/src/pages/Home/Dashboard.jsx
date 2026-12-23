@@ -74,7 +74,7 @@ function Dashboard() {
       <div className="container mx-auto pt-4 pb-4 px-[15px] font-body">
         <div className="flex items-center justify-between px-4 md:px-0 pt-6 pb-6">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#0E1116]">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#0E1116]">
               Your sessions
             </h2>
             <p className="text-sm text-[#5B6472] mt-1">
@@ -129,11 +129,11 @@ function Dashboard() {
         )}
 
         <button
-          className="h-12 flex items-center justify-center gap-3 bg-[#FF6B4A] text-sm font-semibold text-white px-7 py-2.5 rounded-full fixed bottom-10 md:bottom-20 right-10 md:right-20 hover:bg-[#ff8064] hover:shadow-2xl hover:shadow-[#FF6B4A]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2"
+          className="h-12 flex items-center justify-center gap-2 sm:gap-3 bg-[#FF6B4A] text-sm font-semibold text-white px-5 sm:px-7 py-2.5 rounded-full fixed bottom-6 right-6 sm:bottom-10 sm:right-10 md:bottom-20 md:right-20 hover:bg-[#ff8064] hover:shadow-2xl hover:shadow-[#FF6B4A]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2 z-40"
           onClick={() => setOpenCreateModal(true)}
         >
           <LuListPlus className="text-2xl" />
-          Add New
+          <span className="hidden sm:inline">Add New</span>
         </button>
       </div>
 

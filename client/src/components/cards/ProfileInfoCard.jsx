@@ -26,7 +26,7 @@ const ProfileInfoCard = () => {
       <img
         src={user?.profileImageUrl}
         alt="Profile"
-        className="w-11 h-11 rounded-full object-cover border-2 border-[#34D399]/40"
+        className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#34D399]/40 shrink-0"
       />
 
       <div className="hidden sm:block">

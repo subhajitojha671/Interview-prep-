@@ -32,28 +32,28 @@ const QuestionCard = ({
   };
 
   return (
-    <div className="bg-white rounded-xl mb-4 overflow-hidden py-4 px-5 shadow-lg shadow-[#0E1116]/[0.04] border border-[#0E1116]/[0.06] hover:border-[#34D399]/30 transition-colors group font-body">
+    <div className="bg-white rounded-xl mb-4 overflow-hidden py-3.5 sm:py-4 px-4 sm:px-5 shadow-lg shadow-[#0E1116]/[0.04] border border-[#0E1116]/[0.06] hover:border-[#34D399]/30 transition-colors group font-body">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
         .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
         .font-body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
       `}</style>
 
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-2">
         <div
-          className="flex items-start gap-3.5 cursor-pointer"
+          className="flex items-start gap-2.5 sm:gap-3.5 cursor-pointer min-w-0"
           onClick={toggleExpand}
         >
-          <span className="font-display text-xs md:text-[15px] font-semibold text-[#34D399] leading-[180%]">
+          <span className="font-display text-sm md:text-[15px] font-semibold text-[#34D399] leading-[180%] shrink-0">
             Q
           </span>
 
-          <h3 className="text-xs md:text-[14px] font-medium text-[#0E1116] mr-0 md:mr-20">
+          <h3 className="text-[13px] sm:text-sm md:text-[14px] font-medium text-[#0E1116] mr-0 md:mr-20">
             {question}
           </h3>
         </div>
 
-        <div className="flex items-center justify-end ml-4 relative">
+        <div className="flex items-center justify-end ml-2 sm:ml-4 relative shrink-0">
           <div
             className={`flex ${
               isExpanded ? "md:flex" : "md:hidden group-hover:flex"
@@ -102,7 +102,7 @@ const QuestionCard = ({
       >
         <div
           ref={contentRef}
-          className="mt-4 text-[#1E2430] bg-[#F7F5F0] px-5 py-3 rounded-lg"
+          className="mt-4 text-[#1E2430] bg-[#F7F5F0] px-4 sm:px-5 py-3 rounded-lg overflow-x-auto"
         >
          <AIResponsePreview content={answer}/>
         </div>

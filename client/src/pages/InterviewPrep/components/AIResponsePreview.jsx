@@ -228,18 +228,20 @@ function CodeBlock({ code, language }) {
         </button>
       </div>
 
-      <SyntaxHighlighter
-        language={language}
-        style={oneLight}
-        customStyle={{
-          fontSize: 12.5,
-          margin: 0,
-          padding: "1rem",
-          background: "transparent",
-        }}
-      >
-        {code}
-      </SyntaxHighlighter>
+      <div className="overflow-x-auto">
+        <SyntaxHighlighter
+          language={language}
+          style={oneLight}
+          customStyle={{
+            fontSize: 12.5,
+            margin: 0,
+            padding: "1rem",
+            background: "transparent",
+          }}
+        >
+          {code}
+        </SyntaxHighlighter>
+      </div>
     </div>
   );
 }

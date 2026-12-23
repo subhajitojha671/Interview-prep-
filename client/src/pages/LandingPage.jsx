@@ -77,14 +77,14 @@ function LandingPage() {
           <div className="w-[560px] h-[560px] bg-[#34D399]/10 blur-[110px] absolute -top-32 -left-32 rounded-full pointer-events-none"></div>
           <div className="w-[420px] h-[420px] bg-[#FF6B4A]/10 blur-[110px] absolute top-40 right-0 rounded-full pointer-events-none"></div>
 
-          <div className="container mx-auto px-4 py-8 relative z-10">
+          <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
             {/* Header */}
-            <header className="flex justify-between items-center mb-16">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-[#34D399] flex items-center justify-center">
+            <header className="flex justify-between items-center mb-10 sm:mb-16">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-8 h-8 rounded-lg bg-[#34D399] flex items-center justify-center shrink-0">
                   <LuSparkles size={16} className="text-[#0E1116]" />
                 </span>
-                <h2 className="font-display text-xl font-bold text-white">
+                <h2 className="font-display text-base sm:text-xl font-bold text-white truncate">
                   Interview Prep AI
                 </h2>
               </div>
@@ -93,7 +93,7 @@ function LandingPage() {
                 <ProfileInfoCard />
               ) : (
                 <button
-                  className="bg-[#34D399] text-sm font-semibold text-[#0E1116] px-6 py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1116]"
+                  className="shrink-0 bg-[#34D399] text-xs sm:text-sm font-semibold text-[#0E1116] px-4 sm:px-6 py-2 sm:py-2.5 rounded-full hover:bg-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1116]"
                   onClick={() => setOpenAuthModal(true)}
                 >
                   Login / Sign Up
@@ -102,30 +102,30 @@ function LandingPage() {
             </header>
 
             {/* Hero Content */}
-            <div className="flex flex-col lg:flex-row items-center gap-12 pb-24">
+            <div className="flex flex-col lg:flex-row items-center gap-10 sm:gap-12 pb-16 sm:pb-24">
               {/* Left Side — copy */}
               <div className="w-full lg:w-1/2">
-                <div className="flex items-center gap-2 text-[13px] text-[#34D399] font-semibold bg-[#34D399]/10 px-3 py-1 rounded-full border border-[#34D399]/30 w-fit mb-6">
+                <div className="flex items-center gap-2 text-[12px] sm:text-[13px] text-[#34D399] font-semibold bg-[#34D399]/10 px-3 py-1 rounded-full border border-[#34D399]/30 w-fit mb-5 sm:mb-6">
                   <LuSparkles size={16} />
                   <span>Your AI interview coach</span>
                 </div>
 
-                <h1 className="font-display text-5xl text-white font-semibold mb-6 leading-[1.1]">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-semibold mb-5 sm:mb-6 leading-[1.15] sm:leading-[1.1]">
                   Walk into every
                   <br />
                   interview{" "}
                   <span className="text-[#34D399]">placement-ready</span>
                 </h1>
 
-                <p className="text-[17px] text-[#93A0B4] mb-8 max-w-md">
+                <p className="text-[15px] sm:text-[17px] text-[#93A0B4] mb-7 sm:mb-8 max-w-md">
                   Get role-specific questions, expand any answer the moment
                   you need more depth, and keep every concept organized in
                   one place. Your whole interview toolkit, in one app.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
-                    className="inline-flex items-center gap-2 bg-[#FF6B4A] text-sm font-semibold text-white px-7 py-3 rounded-full hover:bg-[#ff8064] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1116]"
+                    className="inline-flex items-center gap-2 bg-[#FF6B4A] text-sm font-semibold text-white px-6 sm:px-7 py-2.5 sm:py-3 rounded-full hover:bg-[#ff8064] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1116]"
                     onClick={handleCTA}
                   >
                     Start Practicing Free
@@ -134,7 +134,7 @@ function LandingPage() {
 
                   <a
                     href="#features"
-                    className="text-sm font-semibold text-white/80 hover:text-white px-4 py-3 transition-colors"
+                    className="text-sm font-semibold text-white/80 hover:text-white px-2 sm:px-4 py-3 transition-colors"
                   >
                     See how it works
                   </a>
@@ -189,14 +189,14 @@ function LandingPage() {
 
         {/* ================= OUTCOME STRIP ================= */}
         <div className="w-full bg-[#0E1116] border-t border-white/10">
-          <div className="container mx-auto px-4 py-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="container mx-auto px-4 sm:px-6 py-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {OUTCOME_STATS.map((stat) => (
                 <div key={stat.label} className="text-center md:text-left">
-                  <p className="font-display text-3xl font-semibold text-white mb-1">
+                  <p className="font-display text-2xl sm:text-3xl font-semibold text-white mb-1">
                     {stat.value}
                   </p>
-                  <p className="text-[#93A0B4] text-sm">{stat.label}</p>
+                  <p className="text-[#93A0B4] text-xs sm:text-sm">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -205,23 +205,23 @@ function LandingPage() {
 
         {/* ================= FEATURES ================= */}
         <div id="features" className="w-full bg-[#F7F5F0]">
-          <div className="container mx-auto px-4 pt-20 pb-24">
-            <div className="max-w-xl mb-14">
-              <p className="text-[13px] font-semibold text-[#FF6B4A] uppercase tracking-wide mb-3">
+          <div className="container mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24">
+            <div className="max-w-xl mb-10 sm:mb-14">
+              <p className="text-[12px] sm:text-[13px] font-semibold text-[#FF6B4A] uppercase tracking-wide mb-3">
                 Built for the placement season
               </p>
-              <h2 className="font-display text-3xl font-semibold text-[#0E1116]">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0E1116]">
                 Everything you need to walk in prepared
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {APP_FEATURES.map((feature, index) => {
                 const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
                 return (
                   <div
                     key={feature.id}
-                    className="bg-white p-6 rounded-2xl border border-[#0E1116]/[0.06] hover:border-[#34D399]/40 hover:shadow-lg hover:shadow-[#34D399]/[0.06] transition-all cursor-pointer"
+                    className="bg-white p-5 sm:p-6 rounded-2xl border border-[#0E1116]/[0.06] hover:border-[#34D399]/40 hover:shadow-lg hover:shadow-[#34D399]/[0.06] transition-all cursor-pointer"
                   >
                     <span className="w-10 h-10 rounded-lg bg-[#34D399]/10 flex items-center justify-center mb-4">
                       <Icon size={18} className="text-[#34D399]" />

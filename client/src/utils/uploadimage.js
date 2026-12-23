@@ -2,10 +2,13 @@ import { API_PATHS } from "./apiPaths";
 import axiosInstance from "./axiosInstance";
 
 const uploadImage = async (imageFile) => {
-  const formData = new FormData();
+  // Guard clause: ensure file exists
+  if (!imageFile) {
+    throw new Error("No image file provided.");
+  }
 
-  // Append image file to form data
-  formData.append("image", imageFile);
+  const formData = new FormData();
+  formData.append("image", imageFile); // Key MUST match Multer's upload.single("image")
 
   try {
     const response = await axiosInstance.post(
@@ -18,10 +21,10 @@ const uploadImage = async (imageFile) => {
       }
     );
 
-    return response.data; // Return response data
+    return response.data;
   } catch (error) {
     console.error("Error uploading image:", error);
-    throw error; // Rethrow error for handling
+    throw error;
   }
 };
 

@@ -16,9 +16,11 @@ const Navbar = () => {
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
         .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
         .font-body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
       `}</style>
 
-      <div className="max-w-7xl mx-auto h-16 px-[15px] grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="max-w-7xl mx-auto h-16 px-3 sm:px-[15px] grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
         {/* Logo */}
         <Link
           to="/"
@@ -27,34 +29,34 @@ const Navbar = () => {
           <span className="w-8 h-8 rounded-lg bg-[#34D399] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
             <LuSparkles size={16} className="text-[#0E1116]" />
           </span>
-          <h2 className="font-display text-xl font-bold text-[#0E1116] truncate">
-            Interview Prep AI
+          <h2 className="font-display text-base sm:text-xl font-bold text-[#0E1116] truncate max-w-[36vw] sm:max-w-none">
+             Prep AI
           </h2>
         </Link>
 
         {/* Nav tabs — true-centered regardless of logo/profile widths */}
-        <nav className="justify-self-center flex items-center gap-1 h-16">
+        <nav className="justify-self-center flex items-center gap-0.5 sm:gap-1 h-16 overflow-x-auto max-w-full no-scrollbar">
           {NAV_LINKS.map(({ to, label, icon: Icon, end, brand }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-2 whitespace-nowrap px-3.5 h-16 text-sm border-b-2 transition-colors ${
+                `flex items-center gap-1.5 sm:gap-2 whitespace-nowrap px-2 sm:px-3.5 h-16 text-xs sm:text-sm border-b-2 transition-colors shrink-0 ${
                   isActive
                     ? "text-[#0E1116] font-semibold border-[#34D399]"
                     : "text-[#5B6472] border-transparent hover:text-[#0E1116]"
                 }`
               }
             >
-              <Icon size={16} className={brand ? "text-[#34D399]" : ""} />
-              {label}
+              <Icon size={16} className={brand ? "text-[#34D399] shrink-0" : "shrink-0"} />
+              <span className="hidden sm:inline">{label}</span>
             </NavLink>
           ))}
         </nav>
 
         {/* Right Section */}
-        <div className="justify-self-end flex items-center gap-4">
+        <div className="justify-self-end flex items-center gap-2 sm:gap-4">
           <ProfileInfoCard />
         </div>
       </div>
